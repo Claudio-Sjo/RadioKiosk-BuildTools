@@ -308,7 +308,7 @@ sudo apt-get install build-essential
 ### "Build script not found"
 Ensure you're in the project root:
 ```bash
-cd /home/iw0fbb/git/RadioKiosk-BuildTools
+cd $HOME/git/RadioKiosk-BuildTools
 ```
 
 ### Makefile targets not showing
@@ -379,7 +379,7 @@ make test
 ### Example 1: First Time Installation
 
 ```bash
-$ cd /home/iw0fbb/git/RadioKiosk-BuildTools
+$ cd $HOME/git/RadioKiosk-BuildTools
 
 $ make
 # (shows help)
