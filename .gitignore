@@ -1,0 +1,31 @@
+# Build artifacts and downloaded sources
+build/
+sources/
+install/
+
+# Logs and temporary files
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# System files
+.env
+.env.local
+credentials.json
+*.tmp
