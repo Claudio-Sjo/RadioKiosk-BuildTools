@@ -28,8 +28,8 @@ $ ./scripts/phase1-build.sh --remove
 ⚠️  This will remove:
   - Binaries: rtl_433, dump1090, ffmpeg, ffprobe
   - Libraries: librtlsdr.so*, libav*.so*, etc.
-  - Build artifacts in: /home/iw0fbb/git/RadioKiosk-BuildTools/build
-  - Source code in: /home/iw0fbb/git/RadioKiosk-BuildTools/sources
+  - Build artifacts in: $HOME/git/RadioKiosk-BuildTools/build
+  - Source code in: $HOME/git/RadioKiosk-BuildTools/sources
 
 Continue removal? (y/N) y
 
@@ -47,7 +47,7 @@ Continue removal? (y/N) y
 # Step 2: Run fresh build
 $ ./scripts/phase1-build.sh
 📝 RadioKiosk Phase 1 Build - 2024-12-28 09:31:00
-📝 Project root: /home/iw0fbb/git/RadioKiosk-BuildTools
+📝 Project root: $HOME/git/RadioKiosk-BuildTools
 📝 Build prefix: /usr/local
 📝 Parallel jobs: 4
 
@@ -98,7 +98,7 @@ $ ls -la /usr/local/bin/rtl_433 2>&1 | grep -v "No such file" && echo "File exis
 $ ls -la /usr/local/lib/libavcodec.so* 2>&1 | grep -v "No such file" && echo "File exists!" || echo "✓ Removed"
 
 # Check directories cleaned
-$ du -sh /home/iw0fbb/git/RadioKiosk-BuildTools/{build,sources} 2>&1 | grep -v "No such"
+$ du -sh $HOME/git/RadioKiosk-BuildTools/{build,sources} 2>&1 | grep -v "No such"
 ```
 
 ## Common Issues
