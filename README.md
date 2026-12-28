@@ -39,8 +39,6 @@ RadioKiosk-BuildTools/
 │   ├── phase1-build.log      ← Build log
 │   └── phase1-report.txt     ← Summary report
 ├── install/                  ← (placeholder)
-├── setup-env.sh              ← Generated: environment setup
-├── rollback.sh               ← Generated: uninstall script
 ├── MAKEFILE_GUIDE.md         ← Makefile documentation
 ├── README.md                 ← This file
 ├── QUICK_REFERENCE.md        ← Command reference
