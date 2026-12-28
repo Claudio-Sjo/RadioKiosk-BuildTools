@@ -139,9 +139,6 @@ See `QUICK_REFERENCE.md` and `CLEAN_REBUILD_GUIDE.md` for details.
 
 After successful build, add the new packages to your PATH:
 
-```bash
-source /home/iw0fbb/git/RadioKiosk-BuildTools/setup-env.sh
-```
 
 ### 3. Verify Installations
 
@@ -153,10 +150,6 @@ dump1090 --version
 # Test Python packages
 python3 -c "import sgp4, aiohttp, numpy; print('All OK')"
 
-# Test RadioKiosk
-cd /home/iw0fbb/git/RadioKiosk
-source .venv/bin/activate
-python3 -m radiokiosk
 ```
 
 ## What Gets Installed
@@ -237,7 +230,7 @@ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 If you need to remove Phase 1 installations:
 
 ```bash
-bash /home/iw0fbb/git/RadioKiosk-BuildTools/rollback.sh
+bash $HOME/git/RadioKiosk-BuildTools/rollback.sh
 ```
 
 Or manually:
