@@ -1,0 +1,179 @@
+================================================================================
+RadioKiosk Phase 1 Build System - Clean Rebuild Support
+================================================================================
+
+NEW FEATURE: --remove Flag
+==========================
+
+The phase1-build.sh script now supports a --remove flag that allows you to 
+completely clean up all Phase 1 installations and build artifacts, giving you
+a fresh start for testing and rebuilding.
+
+USAGE:
+------
+
+  Show help:
+    ./scripts/phase1-build.sh --help
+
+  Start a build (interactive):
+    ./scripts/phase1-build.sh
+
+  Remove all Phase 1 installations and build artifacts:
+    ./scripts/phase1-build.sh --remove
+
+
+RECOMMENDED WORKFLOW FOR TESTING:
+==================================
+
+This workflow ensures you always start from a clean state:
+
+  1. Remove everything:
+     $ ./scripts/phase1-build.sh --remove
+     
+  2. Confirm removal when prompted
+  
+  3. Run fresh build:
+     $ ./scripts/phase1-build.sh
+     
+  4. Answer build prompts as desired
+     - Continue with Phase 1 build? y
+     - Check for and clean up old packages? y (recommended)
+
+
+WHAT --remove CLEANS UP:
+=========================
+
+Binaries removed:
+  ✓ /usr/local/bin/rtl_433
+  ✓ /usr/local/bin/dump1090
+  ✓ /usr/local/bin/ffmpeg
+  ✓ /usr/local/bin/ffprobe
+
+Libraries removed (shared and static):
+  ✓ /usr/local/lib/librtlsdr.so*
+  ✓ /usr/local/lib/libav*.so* (all ffmpeg libraries)
+  ✓ /usr/local/lib/libav*.a (all static libraries)
+
+Headers removed:
+  ✓ /usr/local/include/rtl-sdr
+  ✓ /usr/local/include/libav* (all ffmpeg headers)
+
+Build artifacts removed:
+  ✓ /home/iw0fbb/git/RadioKiosk-BuildTools/build/
+  ✓ /home/iw0fbb/git/RadioKiosk-BuildTools/sources/
+  ✓ /home/iw0fbb/git/RadioKiosk-BuildTools/logs/
+
+What is NOT removed (preserved):
+  • System dependencies from apt-get (libusb-1.0-0-dev, etc.)
+  • Python packages from pip (sgp4, aiohttp, numpy)
+  • RadioKiosk application itself
+  • User configuration files
+
+
+KEY IMPROVEMENTS IN THIS UPDATE:
+=================================
+
+1. --remove flag for complete cleanup
+   - Interactive confirmation
+   - Removes all Phase 1 artifacts
+   - Leaves system dependencies (they don't interfere)
+   - Allows clean rebuilds for testing
+
+2. --help flag
+   - Shows usage information
+   - Lists all available options
+
+3. Fixed ffmpeg configuration
+   - Added --enable-shared for shared library builds
+   - Added --disable-static to prefer shared libraries
+   - Removed --disable-programs to allow binary creation
+   - ffmpeg binary and shared libraries will now be built correctly
+
+4. Enhanced documentation
+   - QUICK_REFERENCE.md - Fast reference for common commands
+   - CLEAN_REBUILD_GUIDE.md - Detailed clean rebuild instructions  
+   - PHASE1_UPDATE.md - Technical details of changes
+
+
+CURRENT SYSTEM STATE:
+======================
+
+Installed:
+  ✓ rtl-sdr v2.0.3 (libraries in /usr/local/lib)
+  ⚠ ffmpeg 7.1 (old build - static libraries only, needs rebuild)
+  ✗ rtl-433 v25.12 (sources downloaded, not built)
+  ✗ dump1090-fa v11.1 (sources downloaded, not built)
+
+Available Directories:
+  • Build directory: 2.1 MB
+  • Sources directory: 636 MB (all 4 packages cloned)
+  • Logs: phase1-build.log
+
+
+RUNNING A TEST BUILD:
+======================
+
+To test the build system with a clean slate:
+
+  $ cd /home/iw0fbb/git/RadioKiosk-BuildTools
+
+  # Clean up everything first
+  $ ./scripts/phase1-build.sh --remove
+  ... answer prompts ...
+
+  # Run fresh build
+  $ ./scripts/phase1-build.sh
+  ... answer prompts ...
+
+  # Verify results after build completes
+  $ /usr/local/bin/ffmpeg -version | head -3
+  $ /usr/local/bin/rtl_433 -V
+  $ /usr/local/bin/dump1090 --help
+  $ ls -la /usr/local/lib/libav*.so*
+
+
+TROUBLESHOOTING:
+=================
+
+Q: "sudo: a terminal is required" error when removing files
+A: This happens in non-interactive environments. Use in an interactive shell
+   or test locally on your machine.
+
+Q: Some files remain after --remove
+A: System packages (from apt-get install) might still be there. These don't
+   interfere with rebuilds. Check:
+      dpkg -l | grep ffmpeg
+      dpkg -l | grep rtlsdr
+
+Q: Where are the build logs?
+A: In /home/iw0fbb/git/RadioKiosk-BuildTools/logs/phase1-build.log
+
+Q: Can I remove just one package?
+A: Use --remove to clean everything, then manually run individual build_*
+   functions by editing the script. Or see rebuild-ffmpeg.sh for an example.
+
+
+DOCUMENTATION:
+================
+
+For detailed information, see:
+
+  README.md                - Project overview
+  QUICKSTART.txt          - Getting started
+  PHASE1_GUIDE.md         - Complete build guide
+  QUICK_REFERENCE.md      - Command reference (this feature)
+  CLEAN_REBUILD_GUIDE.md  - Detailed clean rebuild instructions
+  PHASE1_UPDATE.md        - Technical changes in this update
+  INDEX.md                - Index of all documentation
+
+
+VERSION INFO:
+==============
+
+Build System: Phase 1
+Last Updated: December 28, 2024
+Script: phase1-build.sh v1.5 (with --remove support)
+Status: Ready for testing
+
+
+================================================================================

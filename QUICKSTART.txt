@@ -1,0 +1,112 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  RadioKiosk Phase 1 - Quick Start Guide                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+PROJECT LOCATION:
+  /home/iw0fbb/git/RadioKiosk-BuildTools/
+
+STEP 1: CHECK PREREQUISITES (1 minute)
+  
+  cd /home/iw0fbb/git/RadioKiosk-BuildTools
+  bash scripts/verify-prereqs.sh
+
+  If all items show ✓, proceed to Step 2.
+  If items show ✗, the script tells you what to install.
+
+STEP 2: BUILD PHASE 1 (70-90 minutes)
+  
+  bash scripts/phase1-build.sh
+
+  This will:
+  - Install system dependencies (asks for sudo password)
+  - Fetch source from GitHub
+  - Build 4 packages: rtl-sdr, ffmpeg, rtl-433, dump1090-fa
+  - Update Python packages: sgp4, aiohttp, numpy
+  - Run verification tests
+  - Create setup-env.sh and rollback.sh scripts
+  
+  During build you'll see colored status messages.
+  If errors occur, check logs/phase1-build.log
+
+STEP 3: VERIFY INSTALLATION (1 minute)
+  
+  source /home/iw0fbb/git/RadioKiosk-BuildTools/setup-env.sh
+  
+  rtl_433 -V              # Should show 25.12
+  dump1090 --version      # Should show V11.1
+  
+  python3 -c "import sgp4, aiohttp, numpy; print('OK')"
+
+STEP 4: TEST RADIOKIOSK (1 minute)
+  
+  cd /home/iw0fbb/git/RadioKiosk
+  source .venv/bin/activate
+  timeout 10 python3 -m radiokiosk || true
+  
+  Should output:
+  ======== Running on http://0.0.0.0:8080 ========
+
+═══════════════════════════════════════════════════════════════════════════════
+
+WHAT GETS BUILT:
+  
+  rtl-sdr v2.0.3 .................... SDR library (from 0.6.0)
+  ffmpeg 7.1 ........................ Media framework (from 5.1.9)
+  rtl-433 25.12 ..................... Radio sensors (from 22.11)
+  dump1090-fa v11.1 ................ Aircraft tracking (from 1.15/2018)
+  
+  Installation: /usr/local
+  
+═══════════════════════════════════════════════════════════════════════════════
+
+USEFUL COMMANDS:
+  
+  View build progress (in another terminal):
+    tail -f logs/phase1-build.log
+  
+  View summary report after build:
+    cat logs/phase1-report.txt
+  
+  Uninstall Phase 1 (if needed):
+    bash rollback.sh
+  
+  Clean build artifacts:
+    rm -rf build/* sources/*
+  
+═══════════════════════════════════════════════════════════════════════════════
+
+IF BUILD FAILS:
+  
+  1. Check the log:
+     tail -20 logs/phase1-build.log
+  
+  2. Try reducing parallel jobs:
+     JOBS=2 bash scripts/phase1-build.sh
+  
+  3. Verify prerequisites again:
+     bash scripts/verify-prereqs.sh
+  
+  4. Full rollback and retry:
+     bash rollback.sh
+     rm -rf build/* sources/*
+     bash scripts/phase1-build.sh
+
+═══════════════════════════════════════════════════════════════════════════════
+
+FOR DETAILED INSTRUCTIONS:
+  
+  Read: PHASE1_GUIDE.md
+  
+  Questions about the project?
+  Read: README.md or INDEX.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+START:
+  
+  bash scripts/verify-prereqs.sh
+  bash scripts/phase1-build.sh
+  source setup-env.sh
+  rtl_433 -V
+
+═══════════════════════════════════════════════════════════════════════════════
