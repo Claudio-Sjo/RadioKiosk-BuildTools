@@ -80,11 +80,6 @@ Check for and clean up old system packages? (y/N) y
 - `/usr/local/include/rtl-sdr*`
 - `/usr/local/include/libav*` (all header directories)
 
-**Directories removed** (user-owned, no sudo):
-- `/home/iw0fbb/git/RadioKiosk-BuildTools/build/`
-- `/home/iw0fbb/git/RadioKiosk-BuildTools/sources/`
-- `/home/iw0fbb/git/RadioKiosk-BuildTools/logs/` (emptied)
-
 ## What Does NOT Get Removed
 
 These are intentionally preserved:
@@ -151,10 +146,3 @@ ffmpeg version 7.1 Copyright (c) 2000-2024
 ...
 ```
 
-## Documentation Files
-
-For more details, see:
-- **PHASE1_GUIDE.md** - Complete build guide
-- **CLEAN_REBUILD_GUIDE.md** - Detailed clean rebuild instructions
-- **PHASE1_UPDATE.md** - What's new and what changed
-- **QUICKSTART.txt** - Getting started basics
